@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const bytes = fs.readFileSync(process.argv[2]);
+assert(WebAssembly.validate(bytes));
+const m = new WebAssembly.Module(bytes);
+assert.deepEqual(WebAssembly.Module.imports(m), []);
+const {exports:w} = new WebAssembly.Instance(m);
+assert.equal(w.sum_to(5), 15);
+assert.equal(w.sum_to(-1), 0);
+assert.equal(w.sum_to(10001), 0);
+assert.equal(w.write(0,16383,7), 7);
+assert.throws(() => w.write(0,16384,7), WebAssembly.RuntimeError);
+assert.throws(() => w.write(4,0,7), WebAssembly.RuntimeError);
+console.log('PASS: compilation, exports, loops, linear memory, and array bounds');

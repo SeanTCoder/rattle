@@ -1,0 +1,14 @@
+pub fn sum_to(n: i32) -> i32 {
+    if n < 0 || n > 10000 { return 0; }
+    let mut i: i32 = 0;
+    let mut total: i32 = 0;
+    while i <= n {
+        total = total + i;
+        i = i + 1;
+    }
+    return total;
+}
+pub fn write(cells: &mut [i32; 16384], index: i32, value: i32) -> i32 {
+    cells[index as usize] = value;
+    return cells[index as usize];
+}
